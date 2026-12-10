@@ -32,6 +32,13 @@ pub async fn list(
     let limit  = q.limit.unwrap_or(50).min(200);
     let offset = q.offset.unwrap_or(0);
 
+    // Demo: a fictional sample form (with fake responses) on first access.
+    if state.settings.demo_mode {
+        if let Err(e) = crate::services::demo::ensure_sample_form(&state.db, user.id).await {
+            tracing::error!(error = %e, "Demo sample form could not be created");
+        }
+    }
+
     let rows = state.db.fetch_all_as::<FormSummary>(
         "SELECT id, owner_id, title, description, theme, response_count, last_response_at,
                 is_trashed, published_at, created_at, updated_at
@@ -95,6 +102,10 @@ pub async fn update(
         form.theme = th;
     }
     if let Some(s) = body.settings {
+        // Demo: a form can never be wired to an external callback URL.
+        if state.settings.demo_mode && crate::services::demo::has_webhook(&s) {
+            return Err(FormsError::DemoDisabled);
+        }
         form.settings = s;
     }
 

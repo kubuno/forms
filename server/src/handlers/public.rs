@@ -247,7 +247,7 @@ pub async fn submit(
             .get("webhookUrl")
             .and_then(|v| v.as_str())
             .map(String::from);
-        if let Some(url) = webhook_url.filter(|u| !u.is_empty()) {
+        if let Some(url) = webhook_url.filter(|u| !u.is_empty()).filter(|_| !state.settings.demo_mode) {
             let payload = json!({
                 "event":        "form.response_received",
                 "form_id":      form.id,
@@ -257,15 +257,7 @@ pub async fn submit(
                 "score":        response.score,
                 "max_score":    response.max_score,
             });
-            tokio::spawn(async move {
-                reqwest::Client::new()
-                    .post(&url)
-                    .json(&payload)
-                    .timeout(std::time::Duration::from_secs(10))
-                    .send()
-                    .await
-                    .ok();
-            });
+            crate::services::webhook::fire_webhook(url, payload);
         }
     }
 

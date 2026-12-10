@@ -71,6 +71,10 @@ pub fn build(state: AppState) -> Router {
     // Health check
     let system = Router::new()
         .route("/health", get(health::health))
+        // Module info for the web UI (demo flag).
+        .route("/settings", get(|axum::extract::State(s): axum::extract::State<AppState>| async move {
+            axum::Json(serde_json::json!({ "module": "forms", "demo": s.settings.demo_mode }))
+        }))
         .with_state(state);
 
     Router::new()

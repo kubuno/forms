@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { Toggle, Input, Textarea, DatePicker, Dropdown } from '@ui'
 import type { Form } from './api'
+import { useFormsDemo } from './demo'
 import { useModulePrefs, FORM_DEFAULTS, collectEmailMode, type FormDefaults } from './userPrefs'
 
 /**
@@ -70,6 +71,7 @@ export default function FormSettingsTab({ form, color, onUpdate }: {
   color: string
   onUpdate: (s: Partial<Form['settings']>) => void
 }) {
+  const demo = useFormsDemo()
   const s = form.settings
   const mode = s.displayMode ?? 'one_at_a_time'
   const { prefs, update: updatePrefs } = useModulePrefs<FormDefaults>('forms-defaults', FORM_DEFAULTS)

@@ -37,6 +37,10 @@ pub enum FormsError {
     #[error("Vous avez déjà répondu à ce formulaire")]
     AlreadyResponded,
 
+    /// The operation reaches a third party and is switched off in the demo.
+    #[error("Disabled in the demo")]
+    DemoDisabled,
+
     #[error("Erreur base de données")]
     Database(#[from] sqlx::Error),
 
@@ -60,6 +64,7 @@ impl IntoResponse for FormsError {
             FormsError::FormClosed        => (StatusCode::GONE,                  "FORM_CLOSED",     self.to_string()),
             FormsError::SignInRequired    => (StatusCode::UNAUTHORIZED,          "SIGN_IN_REQUIRED", self.to_string()),
             FormsError::AlreadyResponded  => (StatusCode::CONFLICT,              "ALREADY_RESPONDED", self.to_string()),
+            FormsError::DemoDisabled      => (StatusCode::FORBIDDEN,             "DEMO_DISABLED",  self.to_string()),
             FormsError::Database(e) => {
                 tracing::error!(error = %e, "Database error");
                 (StatusCode::INTERNAL_SERVER_ERROR, "DATABASE_ERROR", "Erreur base de données".to_string())
@@ -69,7 +74,11 @@ impl IntoResponse for FormsError {
                 (StatusCode::INTERNAL_SERVER_ERROR, "INTERNAL_ERROR", "Erreur interne".to_string())
             }
         };
-        (status, Json(json!({ "error": code, "message": message }))).into_response()
+        let mut body = json!({ "error": code, "message": message });
+        if code == "DEMO_DISABLED" {
+            body["demo"] = json!(true);
+        }
+        (status, Json(body)).into_response()
     }
 }
 

@@ -9,6 +9,14 @@ number at release time, and CI publishes that section as the GitHub Release note
 
 ## [Unreleased]
 
+### Added
+
+- Demo mode (`KUBUNO_DEMO_MODE=1`, handed down by the core on a public demo): the callback URL (webhook) cannot be set on a form (403 `DEMO_DISABLED`) and is never called. Each user gets a fictional sample form with fake responses on first access, and the settings tab explains why the callback URL is disabled.
+
+### Security
+
+- The webhook call now resolves the target host and refuses internal, loopback, link-local and VPN addresses, pins the connection to the validated address and no longer follows redirects.
+
 ## [0.1.10] - 2026-12-10
 
 ### Changed
