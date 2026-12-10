@@ -17,6 +17,9 @@ number at release time, and CI publishes that section as the GitHub Release note
 
 - The webhook call now resolves the target host and refuses internal, loopback, link-local and VPN addresses, pins the connection to the validated address and no longer follows redirects.
 
+### Fixed
+- `build_kbpkg.sh` no longer fails on Windows (Git Bash) with "Système non pris en charge : Windows_NT": the `OS` environment variable that Windows sets is now recognised (as are MINGW/MSYS/Cygwin `uname` values) and maps to the `windows` target.
+
 ## [0.1.10] - 2026-12-10
 
 ### Changed
