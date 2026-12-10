@@ -9,6 +9,8 @@ number at release time, and CI publishes that section as the GitHub Release note
 
 ## [Unreleased]
 
+## [0.1.11] - 2026-12-10
+
 ### Added
 
 - Demo mode (`KUBUNO_DEMO_MODE=1`, handed down by the core on a public demo): the callback URL (webhook) cannot be set on a form (403 `DEMO_DISABLED`) and is never called. Each user gets a fictional sample form with fake responses on first access, and the settings tab explains why the callback URL is disabled.
@@ -312,7 +314,8 @@ number at release time, and CI publishes that section as the GitHub Release note
 - Default application background token aligned with the core (`--body-bg` `#f8fafd`). Only
   visible when the module runs standalone: inside the shell the active theme sets it.
 
-[Unreleased]: https://github.com/kubuno/forms/compare/v0.1.10...HEAD
+[Unreleased]: https://github.com/kubuno/forms/compare/v0.1.11...HEAD
+[0.1.11]: https://github.com/kubuno/forms/releases/tag/v0.1.11
 [0.1.10]: https://github.com/kubuno/forms/releases/tag/v0.1.10
 [0.1.9]: https://github.com/kubuno/forms/releases/tag/v0.1.9
 [0.1.8]: https://github.com/kubuno/forms/releases/tag/v0.1.8
